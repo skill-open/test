@@ -1,0 +1,37 @@
+# Traefik Ingress 配置
+# 使用方法：kubectl apply -f traefik-ingress.yaml
+
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: demo-http-ingress
+  namespace: demo
+  annotations:
+    traefik.ingress.kubernetes.io/router.entrypoints: web
+spec:
+  ingressClassName: traefik
+  rules:
+  - host: localhost
+    http:
+      paths:
+      - path: /
+        pathType: Prefix
+        backend:
+          service:
+            name: demo-http-service
+            port:
+              number: 8080
+      - path: /user
+        pathType: Prefix
+        backend:
+          service:
+            name: user-http-service
+            port:
+              number: 8080
+      - path: /order
+        pathType: Prefix
+        backend:
+          service:
+            name: order-http-service
+            port:
+              number: 8080
