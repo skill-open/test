@@ -4,6 +4,6 @@ import (
 	"fmt"
 )
 
-func a() {
+func Action() {
 	fmt.Println("Hello, World!")
 }
