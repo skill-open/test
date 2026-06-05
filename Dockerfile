@@ -16,8 +16,8 @@ RUN if [ -f go.sum ]; then go mod download; else echo "No go.sum, skipping downl
 # 复制源代码
 COPY . .
 
-# 编译 Go 应用（禁用 CGO）
-RUN CGO_ENABLED=0 GOOS=linux go build -o demo .
+# 编译 Go 应用（禁用 CGO 和 VCS）
+RUN CGO_ENABLED=0 GOOS=linux go build -buildvcs=false -o demo .
 
 # 使用 Alpine 基础镜像
 FROM docker.1ms.run/library/alpine:latest
